@@ -1,406 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="TechNova — Technology that moves you forward.">
+<meta name="theme-color" content="#061329">
 <title>TechNova | Official Launch</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#061329;--panel:#0d1c35;--text:#f8faff;--muted:#b8c3d6;--cyan:#d4af37;--blue:#f0c75e;--line:rgba(212,175,55,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.hidden{display:none!important}.cyan,.hero h1 span,.cover h1 span,.section h2 span,.admin-panel h2 span,.contact h2 span{color:var(--cyan)}.brand{font:700 1.4rem 'Space Grotesk';display:inline-flex;align-items:center;gap:9px}.brand-symbol{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(145deg,#102b50,#071329);border:1px solid rgba(212,175,55,.45);box-shadow:0 5px 18px rgba(0,0,0,.25)}.brand-symbol svg{display:block;width:36px;height:36px}.brand{gap:10px}.eyebrow,.section-label{font-size:.7rem;letter-spacing:2px;font-weight:700;color:var(--cyan)}
+/* Launch book cover */
+.cover{min-height:100vh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:55px 20px;background:radial-gradient(ellipse at 50% 40%,#172d4b 0%,#0b1628 43%,#070c17 80%)}.cover:before{content:"";position:absolute;inset:18px;border:1px solid rgba(212,175,55,.22);border-radius:5px;pointer-events:none}.cover-content{position:relative;z-index:1;max-width:720px;width:100%}.cover-brand{justify-content:center;font-size:1.6rem;margin-bottom:45px}.cover .eyebrow{margin-bottom:20px}.cover h1{font:700 clamp(2.8rem,7vw,5.8rem)/1.02 'Space Grotesk';letter-spacing:-3px;margin:0}.cover-copy{max-width:490px;margin:22px auto 30px;color:#b3bfd1;line-height:1.8}.countdown-wrap{max-width:540px;margin:0 auto 27px;padding:20px 15px 15px;border:1px solid rgba(212,175,55,.28);background:rgba(9,19,34,.62);border-radius:15px;box-shadow:0 20px 70px #0004}.countdown-label{font-size:.68rem;letter-spacing:2px;color:#aabbd0;margin:0 0 17px}.countdown{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,20px)}.countdown div{min-width:65px}.countdown strong{display:block;font:700 clamp(2rem,6vw,3.4rem) 'Space Grotesk';color:white;font-variant-numeric:tabular-nums}.countdown span{display:block;font-size:.58rem;letter-spacing:1.5px;color:var(--cyan);margin-top:3px}.countdown i{font-style:normal;color:#52718c;font-size:1.8rem;margin-top:-18px}.launch-date{font-size:.7rem;letter-spacing:3px;color:#aabbd0;margin:17px 0 0}.preview-button{padding:16px 25px;border:0;border-radius:8px;background:linear-gradient(110deg,var(--cyan),#f0c75e);color:#06101d;font-weight:700;cursor:pointer;box-shadow:0 8px 30px #d4af3728;transition:.2s}.preview-button:hover{transform:translateY(-3px);box-shadow:0 12px 35px #d4af3745}.preview-button span{margin-left:12px}.cover-footnote{font-size:.6rem;letter-spacing:2px;color:#71839c;margin-top:38px}.cover-orb{position:absolute;border:1px solid rgba(212,175,55,.12);border-radius:50%;pointer-events:none}.orb-one{width:480px;height:480px;left:-250px;top:15%}.orb-two{width:580px;height:580px;right:-320px;bottom:-20%}.cover-side-note{position:absolute;right:25px;top:50%;writing-mode:vertical-rl;letter-spacing:3px;font-size:.55rem;color:#62748e}
+/* Website */
+.website{min-height:100vh;background:var(--bg)}.book-topbar{display:flex;align-items:center;justify-content:space-between;padding:17px 7%;background:#0c1525;border-bottom:1px solid var(--line)}.back-cover,footer button{background:transparent;border:1px solid #40516b;color:#d8e4f4;padding:10px 14px;border-radius:7px;cursor:pointer;font-size:.8rem}.back-cover:hover,footer button:hover{border-color:var(--cyan);color:var(--cyan)}.site-header{height:60px;padding:0 7%;display:flex;justify-content:flex-end;align-items:center;gap:35px;border-bottom:1px solid var(--line);background:#0a1220}.site-header nav{display:flex;gap:30px}.site-header nav a{font-size:.85rem;color:#c1cada}.site-header nav a:hover{color:var(--cyan)}.nav-cta{font-size:.83rem;color:var(--cyan)}.menu-toggle{display:none;background:none;color:white;border:0;font-size:1.4rem}.hero{padding:100px 9%;background:radial-gradient(ellipse at 83% 42%,#193451 0,transparent 43%),#080d19}.hero h1{font:700 clamp(2.8rem,6vw,5rem)/1.05 'Space Grotesk';letter-spacing:-2px;margin:20px 0}.hero-copy{max-width:620px;color:var(--muted);line-height:1.8}.hero-actions{display:flex;gap:13px;margin:27px 0}.button{display:inline-flex;justify-content:center;align-items:center;padding:13px 19px;border-radius:7px;font-weight:700;font-size:.85rem;cursor:pointer;border:0}.primary{background:linear-gradient(110deg,var(--cyan),#f0c75e);color:#07111e}.outline{border:1px solid #4c5e78;color:white}.hero-note{display:flex;align-items:center;gap:12px;margin-top:38px}.note-icon{font-size:1.6rem;color:var(--cyan)}.hero-note strong,.hero-note small{display:block}.hero-note small{color:var(--muted);font-size:.78rem;margin-top:3px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 9%;background:#101b2c;border-block:1px solid var(--line)}.stats div{padding:5px 20px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats strong{display:block;color:var(--cyan);font:700 2rem 'Space Grotesk'}.stats span{color:var(--muted);font-size:.78rem}.section{padding:90px 9%}.section h2{font:700 clamp(2rem,4vw,3.5rem) 'Space Grotesk';margin:15px 0;max-width:100%;overflow-wrap:anywhere}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start;margin-top:20px}.muted{color:var(--muted);line-height:1.8}.ceo{display:flex;align-items:center;gap:13px;padding:16px;margin-top:25px;border:1px solid var(--line);background:#101b2c;border-radius:10px}.ceo-avatar{width:45px;height:45px;display:grid;place-items:center;border-radius:50%;background:var(--cyan);color:#07111e;font-weight:700}.ceo small,.ceo strong{display:block}.ceo small{font-size:.58rem;letter-spacing:1px;color:var(--cyan);margin-bottom:5px}.ceo strong{font-size:.88rem}.services,.project-admin{background:#0d1626}.section-intro{max-width:550px;margin-bottom:28px}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.service-card{position:relative;padding:23px;background:linear-gradient(145deg,#14243a,#101a2a);border:1px solid var(--line);border-radius:12px;transition:.2s}.service-card:hover{transform:translateY(-4px);border-color:#d4af37}.number{position:absolute;right:18px;top:17px;color:#75869d;font-size:.75rem}.service-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:10px;background:#1b354a;color:var(--cyan);font-weight:700}.service-card h3{font:600 1.08rem 'Space Grotesk';margin:20px 0 9px}.service-card p{color:var(--muted);font-size:.82rem;line-height:1.7}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:28px;min-width:0}.project-card{min-width:0;overflow-wrap:anywhere}.empty-projects{grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed #40516b;border-radius:12px}.empty-projects span{font-size:1.8rem;color:var(--cyan)}.empty-projects p{color:var(--muted);font-size:.85rem}.project-card{overflow:hidden;background:#111d30;border:1px solid var(--line);border-radius:12px}.project-card img{width:100%;height:170px;object-fit:cover}.project-card-content{padding:17px}.project-card h3{font-family:'Space Grotesk'}.project-card p{font-size:.83rem;color:var(--muted);line-height:1.6}.project-card a{color:var(--cyan);font-size:.82rem}.admin-panel{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:35px;background:#142238;border:1px solid #344761;border-radius:15px}.admin-panel h2{font:700 clamp(2rem,3.5vw,3rem)/1.1 'Space Grotesk';margin:12px 0}.admin-panel ol{padding-left:20px;margin-top:25px;color:#c1cada;font-size:.85rem;line-height:2}.project-admin form{display:flex;flex-direction:column}.project-admin label{font-size:.78rem;margin:10px 0 6px}.project-admin label small{color:#8292a8}.project-admin input,.project-admin textarea{padding:12px;background:#091321;border:1px solid #394c65;border-radius:7px;color:white;outline:none}.project-admin input:focus,.project-admin textarea:focus{border-color:var(--cyan)}.project-admin form button{margin-top:17px}.form-message{min-height:18px;color:#75e6bd;font-size:.8rem}.disclaimer{font-size:.68rem;color:#8c9ab0;line-height:1.6}.contact{text-align:center;background:radial-gradient(ellipse at 50% 100%,#17334f,transparent 70%)}.contact>p.muted{max-width:540px;margin:0 auto}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:900px;margin:35px auto 0}.contact-card{display:flex;flex-direction:column;align-items:center;gap:7px;padding:23px 12px;background:#111f32;border:1px solid #344761;border-radius:12px;transition:.2s}.contact-card:hover{border-color:var(--cyan);transform:translateY(-3px)}.contact-icon{font-size:1.5rem;color:var(--cyan)}.contact-card small{font-size:.62rem;letter-spacing:1.5px;color:var(--cyan)}.contact-card strong{font:600 1rem 'Space Grotesk'}.contact-card>span:last-child{font-size:.72rem;color:var(--muted)}.email-note{font-size:.7rem;color:#8492a8;margin-top:18px}footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:23px 7%;background:#0c1525;border-top:1px solid var(--line);color:#9aa9bd;font-size:.75rem}footer .brand{color:white;font-size:1.15rem}
 
-:root{
---bg:#080d19;
---panel:#111d30;
---text:#f4f7ff;
---muted:#a4afc3;
---cyan:#48d8ed;
---blue:#778cff;
---line:rgba(255,255,255,.11)
-}
+.admin-auth-form{display:flex;flex-direction:column}.admin-auth-form h3,.admin-dashboard-heading h3{font:600 1.25rem 'Space Grotesk';margin:0 0 12px}.admin-auth-form label,#adminDashboard label{font-size:.78rem;margin:10px 0 6px}.admin-auth-form input,#adminDashboard input,#adminDashboard textarea{padding:12px;background:#091321;border:1px solid #394c65;border-radius:7px;color:white;outline:none;width:100%}.admin-auth-form input:focus,#adminDashboard input:focus,#adminDashboard textarea:focus{border-color:var(--cyan)}.admin-auth-form button,#adminDashboard button{margin-top:17px}.admin-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.nav-admin{color:var(--cyan)!important}.admin-auth-form .form-message{min-height:20px}.admin-dashboard-heading .back-cover{margin:0}
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
-a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit}
-.hidden,.admin-locked{display:none!important}
-.cyan,.hero h1 span,.cover h1 span,.section h2 span,.admin-panel h2 span,.contact h2 span{color:var(--cyan)}
-.brand{font:700 1.4rem 'Space Grotesk';display:inline-flex;align-items:center;gap:9px}
-.brand-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07111e}
-.eyebrow,.section-label{font-size:.7rem;letter-spacing:2px;font-weight:700;color:var(--cyan)}
+@media(max-width:900px){.service-grid{grid-template-columns:repeat(2,1fr)}.hero,.section{padding-left:7%;padding-right:7%}.stats{padding-left:5%;padding-right:5%}.stats div{padding-inline:12px}}
+@media(max-width:650px){.cover{padding:55px 17px}.cover:before{inset:9px}.cover-brand{margin-bottom:38px}.cover h1{letter-spacing:-2px}.cover-side-note{display:none}.countdown{gap:5px}.countdown div{min-width:55px}.countdown strong{font-size:1.8rem}.countdown span{font-size:.48rem;letter-spacing:1px}.countdown i{font-size:1.2rem}.book-topbar{padding:14px 5%;gap:8px}.book-topbar .brand{font-size:1.1rem}.back-cover{font-size:.68rem;padding:9px}.site-header{height:auto;min-height:55px;padding:0 6%;justify-content:space-between;position:relative}.menu-toggle{display:block}.site-header nav{display:none;position:absolute;z-index:5;top:54px;left:0;right:0;padding:20px 7%;background:#101b2c;flex-direction:column;gap:17px}.site-header nav.open{display:flex}.nav-cta{margin-left:auto}.hero{padding:75px 6%}.hero h1{font-size:2.8rem}.hero-actions{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr);gap:18px;padding:25px 5%}.stats div:nth-child(2){border:0}.section{padding:65px 6%}.two-col,.admin-panel{grid-template-columns:1fr;gap:20px}.service-grid,.project-grid,.contact-grid{grid-template-columns:1fr}.service-card{padding:22px}.admin-panel{padding:23px}.contact-card{padding:20px}footer{padding:22px 6%;flex-wrap:wrap}footer>span{order:3;width:100%}}
 
-/* LAUNCH COVER */
-
-.cover{
-min-height:100vh;
-position:relative;
-overflow:hidden;
-display:grid;
-place-items:center;
-text-align:center;
-padding:55px 20px;
-background:radial-gradient(ellipse at 50% 40%,#172d4b 0%,#0b1628 43%,#070c17 80%)
-}
-
-.cover:before{
-content:"";
-position:absolute;
-inset:18px;
-border:1px solid rgba(91,202,226,.2);
-border-radius:5px;
-pointer-events:none
-}
-
-.cover-content{position:relative;z-index:1;max-width:720px;width:100%}
-.cover-brand{justify-content:center;font-size:1.6rem;margin-bottom:45px}
-.cover .eyebrow{margin-bottom:20px}
-.cover h1{font:700 clamp(2.8rem,7vw,5.8rem)/1.02 'Space Grotesk';letter-spacing:-3px;margin:0}
-.cover-copy{max-width:490px;margin:22px auto 30px;color:#b3bfd1;line-height:1.8}
-
-.countdown-wrap{
-max-width:540px;
-margin:0 auto 27px;
-padding:20px 15px 15px;
-border:1px solid rgba(72,216,237,.27);
-background:rgba(9,19,34,.62);
-border-radius:15px;
-box-shadow:0 20px 70px #0004
-}
-
-.countdown-label{font-size:.68rem;letter-spacing:2px;color:#aabbd0;margin:0 0 17px}
-.countdown{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,20px)}
-.countdown div{min-width:65px}
-.countdown strong{display:block;font:700 clamp(2rem,6vw,3.4rem) 'Space Grotesk';color:white;font-variant-numeric:tabular-nums}
-.countdown span{display:block;font-size:.58rem;letter-spacing:1.5px;color:var(--cyan);margin-top:3px}
-.countdown i{font-style:normal;color:#52718c;font-size:1.8rem;margin-top:-18px}
-.launch-date{font-size:.7rem;letter-spacing:3px;color:#aabbd0;margin:17px 0 0}
-
-.preview-button{
-padding:16px 25px;
-border:0;
-border-radius:8px;
-background:linear-gradient(110deg,var(--cyan),#8295ff);
-color:#06101d;
-font-weight:700;
-cursor:pointer;
-box-shadow:0 8px 30px #48d8ed28;
-transition:.2s
-}
-
-.preview-button:hover{transform:translateY(-3px);box-shadow:0 12px 35px #48d8ed45}
-.preview-button span{margin-left:12px}
-.cover-footnote{font-size:.6rem;letter-spacing:2px;color:#71839c;margin-top:38px}
-.cover-orb{position:absolute;border:1px solid rgba(72,216,237,.12);border-radius:50%;pointer-events:none}
-.orb-one{width:480px;height:480px;left:-250px;top:15%}
-.orb-two{width:580px;height:580px;right:-320px;bottom:-20%}
-.cover-side-note{position:absolute;right:25px;top:50%;writing-mode:vertical-rl;letter-spacing:3px;font-size:.55rem;color:#62748e}
-
-/* MAIN WEBSITE */
-
-.website{min-height:100vh;background:var(--bg)}
-.book-topbar{display:flex;align-items:center;justify-content:space-between;padding:17px 7%;background:#0c1525;border-bottom:1px solid var(--line)}
-.back-cover,footer button{background:transparent;border:1px solid #40516b;color:#d8e4f4;padding:10px 14px;border-radius:7px;cursor:pointer;font-size:.8rem}
-.back-cover:hover,footer button:hover{border-color:var(--cyan);color:var(--cyan)}
-
-.site-header{
-height:60px;
-padding:0 7%;
-display:flex;
-justify-content:flex-end;
-align-items:center;
-gap:35px;
-border-bottom:1px solid var(--line);
-background:#0a1220
-}
-
-.site-header nav{display:flex;gap:30px}
-.site-header nav a{font-size:.85rem;color:#c1cada}
-.site-header nav a:hover{color:var(--cyan)}
-.nav-cta{font-size:.83rem;color:var(--cyan)}
-.menu-toggle{display:none;background:none;color:white;border:0;font-size:1.4rem}
-
-.hero{
-padding:100px 9%;
-background:radial-gradient(ellipse at 83% 42%,#193451 0,transparent 43%),#080d19
-}
-
-.hero h1{font:700 clamp(2.8rem,6vw,5rem)/1.05 'Space Grotesk';letter-spacing:-2px;margin:20px 0}
-.hero-copy{max-width:620px;color:var(--muted);line-height:1.8}
-.hero-actions{display:flex;gap:13px;margin:27px 0}
-.button{display:inline-flex;justify-content:center;align-items:center;padding:13px 19px;border-radius:7px;font-weight:700;font-size:.85rem;cursor:pointer;border:0}
-.primary{background:linear-gradient(110deg,var(--cyan),#8295ff);color:#07111e}
-.outline{border:1px solid #4c5e78;color:white}
-
-.hero-note{display:flex;align-items:center;gap:12px;margin-top:38px}
-.note-icon{font-size:1.6rem;color:var(--cyan)}
-.hero-note strong,.hero-note small{display:block}
-.hero-note small{color:var(--muted);font-size:.78rem;margin-top:3px}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-padding:30px 9%;
-background:#101b2c;
-border-block:1px solid var(--line)
-}
-
-.stats div{padding:5px 20px;border-right:1px solid var(--line)}
-.stats div:last-child{border:0}
-.stats strong{display:block;color:var(--cyan);font:700 2rem 'Space Grotesk'}
-.stats span{color:var(--muted);font-size:.78rem}
-
-.section{padding:90px 9%}
-.section h2{font:700 clamp(2rem,4vw,3.5rem) 'Space Grotesk';margin:15px 0}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start;margin-top:20px}
-.muted{color:var(--muted);line-height:1.8}
-
-.ceo{display:flex;align-items:center;gap:13px;padding:16px;margin-top:25px;border:1px solid var(--line);background:#101b2c;border-radius:10px}
-.ceo-avatar{width:45px;height:45px;display:grid;place-items:center;border-radius:50%;background:var(--cyan);color:#07111e;font-weight:700}
-.ceo small,.ceo strong{display:block}
-.ceo small{font-size:.58rem;letter-spacing:1px;color:var(--cyan);margin-bottom:5px}
-.ceo strong{font-size:.88rem}
-
-.services,.project-admin{background:#0d1626}
-.section-intro{max-width:550px;margin-bottom:28px}
-.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-
-.service-card{
-position:relative;
-padding:23px;
-background:linear-gradient(145deg,#14243a,#101a2a);
-border:1px solid var(--line);
-border-radius:12px;
-transition:.2s
-}
-
-.service-card:hover{transform:translateY(-4px);border-color:#398e9e}
-.number{position:absolute;right:18px;top:17px;color:#75869d;font-size:.75rem}
-.service-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:10px;background:#1b354a;color:var(--cyan);font-weight:700}
-.service-card h3{font:600 1.08rem 'Space Grotesk';margin:20px 0 9px}
-.service-card p{color:var(--muted);font-size:.82rem;line-height:1.7}
-
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:28px}
-.empty-projects{grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed #40516b;border-radius:12px}
-.empty-projects span{font-size:1.8rem;color:var(--cyan)}
-.empty-projects p{color:var(--muted);font-size:.85rem}
-.project-card{overflow:hidden;background:#111d30;border:1px solid var(--line);border-radius:12px}
-.project-card img{width:100%;height:170px;object-fit:cover}
-.project-card-content{padding:17px}
-.project-card h3{font-family:'Space Grotesk'}
-.project-card p{font-size:.83rem;color:var(--muted);line-height:1.6}
-.project-card a{color:var(--cyan);font-size:.82rem}
-
-.admin-panel{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8%;
-padding:35px;
-background:#142238;
-border:1px solid #344761;
-border-radius:15px
-}
-
-.admin-panel h2{font:700 clamp(2rem,3.5vw,3rem)/1.1 'Space Grotesk';margin:12px 0}
-.admin-panel ol{padding-left:20px;margin-top:25px;color:#c1cada;font-size:.85rem;line-height:2}
-.project-admin form{display:flex;flex-direction:column}
-.project-admin label{font-size:.78rem;margin:10px 0 6px}
-.project-admin label small{color:#8292a8}
-
-.project-admin input,.project-admin textarea{
-padding:12px;
-background:#091321;
-border:1px solid #394c65;
-border-radius:7px;
-color:white;
-outline:none
-}
-
-.project-admin input:focus,.project-admin textarea:focus{border-color:var(--cyan)}
-.project-admin form button{margin-top:17px}
-.form-message{min-height:18px;color:#75e6bd;font-size:.8rem}
-.disclaimer{font-size:.68rem;color:#8c9ab0;line-height:1.6}
-
-.contact{
-text-align:center;
-background:radial-gradient(ellipse at 50% 100%,#17334f,transparent 70%)
-}
-
-.contact>p.muted{max-width:540px;margin:0 auto}
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:900px;margin:35px auto 0}
-
-.contact-card{
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:7px;
-padding:23px 12px;
-background:#111f32;
-border:1px solid #344761;
-border-radius:12px;
-transition:.2s
-}
-
-.contact-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
-.contact-icon{font-size:1.5rem;color:var(--cyan)}
-.contact-card small{font-size:.62rem;letter-spacing:1.5px;color:var(--cyan)}
-.contact-card strong{font:600 1rem 'Space Grotesk'}
-.contact-card>span:last-child{font-size:.72rem;color:var(--muted)}
-.email-note{font-size:.7rem;color:#8492a8;margin-top:18px}
-
-footer{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-padding:23px 7%;
-background:#0c1525;
-border-top:1px solid var(--line);
-color:#9aa9bd;
-font-size:.75rem
-}
-
-footer .brand{color:white;font-size:1.15rem}
-
-@media(max-width:900px){
-.service-grid{grid-template-columns:repeat(2,1fr)}
-.hero,.section{padding-left:7%;padding-right:7%}
-.stats{padding-left:5%;padding-right:5%}
-.stats div{padding-inline:12px}
-}
-
-@media(max-width:650px){
-.cover{padding:55px 17px}
-.cover:before{inset:9px}
-.cover-brand{margin-bottom:38px}
-.cover h1{letter-spacing:-2px}
-.cover-side-note{display:none}
-.countdown{gap:5px}
-.countdown div{min-width:55px}
-.countdown strong{font-size:1.8rem}
-.countdown span{font-size:.48rem;letter-spacing:1px}
-.countdown i{font-size:1.2rem}
-.book-topbar{padding:14px 5%;gap:8px}
-.book-topbar .brand{font-size:1.1rem}
-.back-cover{font-size:.68rem;padding:9px}
-.site-header{height:auto;min-height:55px;padding:0 6%;justify-content:space-between;position:relative}
-.menu-toggle{display:block}
-.site-header nav{display:none;position:absolute;z-index:5;top:54px;left:0;right:0;padding:20px 7%;background:#101b2c;flex-direction:column;gap:17px}
-.site-header nav.open{display:flex}
-.nav-cta{margin-left:auto}
-.hero{padding:75px 6%}
-.hero h1{font-size:2.8rem}
-.hero-actions{flex-wrap:wrap}
-.stats{grid-template-columns:repeat(2,1fr);gap:18px;padding:25px 5%}
-.stats div:nth-child(2){border:0}
-.section{padding:65px 6%}
-.two-col,.admin-panel{grid-template-columns:1fr;gap:20px}
-.service-grid,.project-grid,.contact-grid{grid-template-columns:1fr}
-.service-card{padding:22px}
-.admin-panel{padding:23px}
-.contact-card{padding:20px}
-footer{padding:22px 6%;flex-wrap:wrap}
-footer>span{order:3;width:100%}
-}
 </style>
 </head>
-
 <body>
-
-<!-- LAUNCH COVER -->
-
+<!-- FRONT COVER: the actual website remains hidden until Preview is clicked -->
 <section id="cover" class="cover">
-  <div class="cover-orb orb-one"></div>
-  <div class="cover-orb orb-two"></div>
-
+  <div class="cover-orb orb-one"></div><div class="cover-orb orb-two"></div>
   <div class="cover-content">
-    <a class="brand cover-brand" href="#" aria-label="TechNova">
-      <span class="brand-symbol">T</span> TechNova<span class="cyan">.</span>
-    </a>
-
+    <a class="brand cover-brand" href="#" aria-label="TechNova"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M9 43C17 17 44 8 56 17C43 11 24 22 18 43C15 52 22 55 31 51C17 60 4 55 9 43Z" fill="#D4AF37"/><path d="M13 23H49L44 31H8Z" fill="#4D9DFF"/><path d="M28 28H38L29 51H19Z" fill="#F0C75E"/><path d="M47 39C39 51 25 57 14 53C27 60 47 53 55 39" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/></svg></span> TechNova<span class="cyan">.</span></a>
     <p class="eyebrow">A NEW CHAPTER IN TECHNOLOGY</p>
     <h1>Ideas become<br><span>possibilities.</span></h1>
-
-    <p class="cover-copy">
-      A new digital experience is on its way. Discover what we are building at TechNova.
-    </p>
-
+    <p class="cover-copy">A new digital experience is on its way. Discover what we are building at TechNova.</p>
     <div class="countdown-wrap">
       <p class="countdown-label">OFFICIAL LAUNCH COUNTDOWN</p>
-
       <div class="countdown" aria-live="polite">
         <div><strong id="days">000</strong><span>DAYS</span></div>
-        <i>:</i>
-        <div><strong id="hours">00</strong><span>HOURS</span></div>
-        <i>:</i>
-        <div><strong id="minutes">00</strong><span>MINUTES</span></div>
-        <i>:</i>
-        <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+        <i>:</i><div><strong id="hours">00</strong><span>HOURS</span></div>
+        <i>:</i><div><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <i>:</i><div><strong id="seconds">00</strong><span>SECONDS</span></div>
       </div>
-
       <p class="launch-date">01 JANUARY 2027</p>
     </div>
-
-    <button class="preview-button" id="openBook">
-      Preview TechNova Website <span>↗</span>
-    </button>
-
+    <button class="preview-button" id="openBook">Preview TechNova Website <span>↗</span></button>
     <p class="cover-footnote">THE FUTURE IS BUILT ONE IDEA AT A TIME.</p>
   </div>
-
   <div class="cover-side-note">TECHNOLOGY · DEVELOPMENT · INNOVATION</div>
 </section>
 
-<!-- MAIN WEBSITE -->
-
+<!-- THE WEBSITE / INSIDE THE BOOK -->
 <div id="website" class="website hidden">
-
   <div class="book-topbar">
-    <a class="brand" href="#home">
-      <span class="brand-symbol">T</span> TechNova<span class="cyan">.</span>
-    </a>
-
+    <a class="brand" href="#home"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M9 43C17 17 44 8 56 17C43 11 24 22 18 43C15 52 22 55 31 51C17 60 4 55 9 43Z" fill="#D4AF37"/><path d="M13 23H49L44 31H8Z" fill="#4D9DFF"/><path d="M28 28H38L29 51H19Z" fill="#F0C75E"/><path d="M47 39C39 51 25 57 14 53C27 60 47 53 55 39" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/></svg></span> TechNova<span class="cyan">.</span></a>
     <button class="back-cover" id="backCover">← Back to launch cover</button>
   </div>
-
   <header class="site-header" id="home">
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-
     <nav id="mainNav">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <a href="#adminLogin">Admin Login</a>
+      <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#admin" class="nav-admin">Admin Login</a>
     </nav>
-
     <a class="nav-cta" href="#contact">Let's talk ↗</a>
   </header>
 
   <main>
-
     <section class="hero">
       <p class="eyebrow">INNOVATION · DEVELOPMENT · SUPPORT</p>
-
       <h1>Technology that<br><span>moves you forward.</span></h1>
-
-      <p class="hero-copy">
-        We turn ideas into useful digital products. From websites and software to mobile applications and IT support, TechNova helps people and businesses make progress with technology.
-      </p>
-
-      <div class="hero-actions">
-        <a class="button primary" href="#services">Explore our services ↗</a>
-        <a class="button outline" href="#projects">View projects</a>
-      </div>
-
-      <div class="hero-note">
-        <span class="note-icon">✦</span>
-        <div>
-          <strong>Welcome to TechNova</strong>
-          <small>Building practical digital solutions for tomorrow.</small>
-        </div>
-      </div>
+      <p class="hero-copy">We turn ideas into useful digital products. From websites and software to mobile applications and IT support, TechNova helps people and businesses make progress with technology.</p>
+      <div class="hero-actions"><a class="button primary" href="#services">Explore our services ↗</a><a class="button outline" href="#projects">View projects</a></div>
+      <div class="hero-note"><span class="note-icon">✦</span><div><strong>Welcome to TechNova</strong><small>Building practical digital solutions for tomorrow.</small></div></div>
     </section>
 
     <section class="stats" aria-label="TechNova statistics">
@@ -412,550 +79,250 @@ footer>span{order:3;width:100%}
 
     <section class="section" id="about">
       <p class="section-label">01 / WHO WE ARE</p>
-
       <div class="two-col">
         <h2>Technology should<br><span>solve real problems.</span></h2>
-
-        <div>
-          <p class="muted">
-            TechNova is a technology company focused on creating practical digital solutions. We help individuals, startups and businesses establish an online presence, improve their operations and use technology effectively.
-          </p>
-
-          <p class="muted">
-            Our focus is thoughtful design, dependable development and solutions built around real needs.
-          </p>
-
-          <div class="ceo">
-            <div class="ceo-avatar">AE</div>
-            <div>
-              <small>FOUNDER & CHIEF EXECUTIVE OFFICER</small>
-              <strong>Adeolumuyiwa Ezekiel Ademide</strong>
-            </div>
-          </div>
+        <div><p class="muted">TechNova is a technology company focused on creating practical digital solutions. We help individuals, startups and businesses establish an online presence, improve their operations and use technology effectively.</p><p class="muted">Our focus is thoughtful design, dependable development and solutions built around real needs.</p>
+          <div class="ceo"><div class="ceo-avatar">AE</div><div><small>FOUNDER & CHIEF EXECUTIVE OFFICER</small><strong>Adeolumuyiwa Ezekiel Ademide</strong></div></div>
         </div>
       </div>
     </section>
 
     <section class="section services" id="services">
-      <p class="section-label">02 / WHAT WE DO</p>
-      <h2>Our services</h2>
-
-      <p class="muted section-intro">
-        Technology services to turn ideas into useful, working solutions.
-      </p>
-
+      <p class="section-label">02 / WHAT WE DO</p><h2>Our services</h2>
+      <p class="muted section-intro">Technology services to turn ideas into useful, working solutions.</p>
       <div class="service-grid">
-        <article class="service-card">
-          <span class="number">01</span>
-          <div class="service-icon">&lt;/&gt;</div>
-          <h3>Website Development</h3>
-          <p>Modern, responsive websites for businesses, organisations, portfolios and personal brands.</p>
-        </article>
-
-        <article class="service-card">
-          <span class="number">02</span>
-          <div class="service-icon">▦</div>
-          <h3>Software Development</h3>
-          <p>Useful software systems designed to organise tasks, solve problems and support business operations.</p>
-        </article>
-
-        <article class="service-card">
-          <span class="number">03</span>
-          <div class="service-icon">▣</div>
-          <h3>Mobile App Development</h3>
-          <p>Mobile application experiences planned around users, features and project requirements.</p>
-        </article>
-
-        <article class="service-card">
-          <span class="number">04</span>
-          <div class="service-icon">⚙</div>
-          <h3>IT Support</h3>
-          <p>Technical assistance, troubleshooting and guidance to help people use technology effectively.</p>
-        </article>
+        <article class="service-card"><span class="number">01</span><div class="service-icon">&lt;/&gt;</div><h3>Website Development</h3><p>Modern, responsive websites for businesses, organisations, portfolios and personal brands.</p></article>
+        <article class="service-card"><span class="number">02</span><div class="service-icon">▦</div><h3>Software Development</h3><p>Useful software systems designed to organise tasks, solve problems and support business operations.</p></article>
+        <article class="service-card"><span class="number">03</span><div class="service-icon">▣</div><h3>Mobile App Development</h3><p>Mobile application experiences planned around users, features and project requirements.</p></article>
+        <article class="service-card"><span class="number">04</span><div class="service-icon">⚙</div><h3>IT Support</h3><p>Technical assistance, troubleshooting and guidance to help people use technology effectively.</p></article>
       </div>
     </section>
 
     <section class="section" id="projects">
-      <p class="section-label">03 / OUR WORK</p>
-      <h2>Projects & portfolio</h2>
-
-      <p class="muted section-intro">
-        A selection of work created and published by TechNova.
-      </p>
-
-      <div id="projectGrid" class="project-grid">
-        <div class="empty-projects">
-          <span>✳</span>
-          <h3>Projects will appear here</h3>
-          <p>Projects added by the TechNova team will be displayed in this section.</p>
-        </div>
-      </div>
+      <p class="section-label">03 / OUR WORK</p><h2>Projects & portfolio</h2>
+      <p class="muted section-intro">A selection of work created and published by TechNova.</p>
+      <div id="projectGrid" class="project-grid"><div class="empty-projects"><span>✳</span><h3>Projects will appear here</h3><p>Projects added by the TechNova team will be displayed in this section.</p></div></div>
     </section>
 
-    <section class="section" id="adminLogin">
-      <p class="section-label">ADMIN ACCESS</p>
-
-      <div class="admin-panel" style="max-width:760px;margin:auto;">
-        <div>
-          <h2>TechNova <span>admin.</span></h2>
-          <p class="muted">Sign in to manage portfolio projects.</p>
-        </div>
-
-        <form id="adminLoginForm">
-          <label for="adminPassword">Admin password</label>
-          <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter admin password">
-          <button class="button primary" type="submit">Login</button>
-          <p id="loginMessage" class="form-message" role="status"></p>
-        </form>
-      </div>
-    </section>
-
-    <section class="section project-admin admin-locked" id="add-project">
-      <p class="section-label">04 / ADMIN PROJECT MANAGEMENT</p>
-
-      <button class="button outline" id="adminLogout" type="button">Log out</button>
-
+    <section class="section project-admin" id="admin">
+      <p class="section-label">04 / TECHNOVA ADMIN</p>
       <div class="admin-panel">
         <div>
-          <h2>Add a project<br><span>to the portfolio.</span></h2>
-
-          <p class="muted">
-            Enter your project details below to add it to this browser's website preview.
-          </p>
-
-          <ol>
-            <li>Enter the project title and description.</li>
-            <li>Add an image URL if available.</li>
-            <li>Add the project link and submit.</li>
-          </ol>
+          <h2>Manage the<br><span>TechNova portfolio.</span></h2>
+          <p class="muted">Sign in to add projects to this website preview. Visitors can view the portfolio without signing in.</p>
+          <p class="disclaimer">Important: this single-file version uses browser storage for demonstration. It is not secure authentication and projects are not shared between visitors or devices. A server-side login and database are required before using it for a public business website.</p>
         </div>
-
-        <form id="projectForm">
-          <label for="projectName">Project name</label>
-          <input id="projectName" required maxlength="70" placeholder="e.g. Business Website">
-
-          <label for="projectDescription">Project description</label>
-          <textarea id="projectDescription" required maxlength="300" rows="3" placeholder="What does this project do?"></textarea>
-
-          <label for="projectImage">Project image URL <small>(optional)</small></label>
-          <input id="projectImage" type="url" placeholder="https://example.com/image.jpg">
-
-          <label for="projectLink">Project website link <small>(optional)</small></label>
-          <input id="projectLink" type="url" placeholder="https://example.com">
-
-          <button class="button primary" type="submit">Add project to preview ↗</button>
-
-          <p id="formMessage" role="status" class="form-message"></p>
-
-          <small class="disclaimer">
-            Preview mode: projects are saved only in this browser. A secure admin login and online database are needed for shared publishing.
-          </small>
-        </form>
+        <div>
+          <form id="adminSetupForm" class="admin-auth-form hidden">
+            <h3>Create the first admin account</h3>
+            <label for="setupEmail">Admin email</label><input id="setupEmail" type="email" autocomplete="username" required placeholder="you@example.com">
+            <label for="setupPassword">Create password</label><input id="setupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+            <button class="button primary" type="submit">Create demo admin account</button>
+            <p class="form-message" id="setupMessage" role="status"></p>
+          </form>
+          <form id="adminLoginForm" class="admin-auth-form">
+            <h3>Admin login</h3>
+            <label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="Admin email">
+            <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin password">
+            <button class="button primary" type="submit">Log in</button>
+            <p class="form-message" id="loginMessage" role="status"></p>
+          </form>
+          <div id="adminDashboard" class="hidden">
+            <div class="admin-dashboard-heading"><h3>Admin dashboard</h3><button class="back-cover" id="adminLogout" type="button">Log out</button></div>
+            <form id="projectForm">
+              <label for="projectName">Project name</label><input id="projectName" required maxlength="70" placeholder="e.g. Business Website">
+              <label for="projectDescription">Project description</label><textarea id="projectDescription" required maxlength="300" rows="3" placeholder="What does this project do?"></textarea>
+              <label for="projectImage">Project image URL <small>(optional)</small></label><input id="projectImage" type="url" placeholder="https://example.com/image.jpg">
+              <label for="projectLink">Project website link <small>(optional)</small></label><input id="projectLink" type="url" placeholder="https://example.com">
+              <button class="button primary" type="submit">Add project to portfolio ↗</button>
+              <p id="formMessage" role="status" class="form-message"></p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section contact" id="contact">
-      <p class="section-label">05 / CONTACT TECHNOVA</p>
-
-      <h2>Let's build something<br><span>useful together.</span></h2>
-
-      <p class="muted">
-        Have a question or a project idea? Contact the TechNova team.
-      </p>
-
+      <p class="section-label">05 / CONTACT TECHNOVA</p><h2>Let's build something<br><span>useful together.</span></h2>
+      <p class="muted">Have a question or a project idea? Contact the TechNova team.</p>
       <div class="contact-grid">
-        <a class="contact-card" href="tel:+2349015006142">
-          <span class="contact-icon">☎</span>
-          <small>CALL US</small>
-          <strong>09015006142</strong>
-          <span>Tap to call ↗</span>
-        </a>
-
-        <a class="contact-card" href="https://wa.me/2349015006142" target="_blank" rel="noopener noreferrer">
-          <span class="contact-icon">◉</span>
-          <small>WHATSAPP</small>
-          <strong>09015006142</strong>
-          <span>Send a WhatsApp message ↗</span>
-        </a>
-
-        <a class="contact-card" href="mailto:hello@technova.example">
-          <span class="contact-icon">✉</span>
-          <small>EMAIL</small>
-          <strong>Send us an email</strong>
-          <span>hello@technova.example</span>
-        </a>
+        <a class="contact-card" href="tel:+2348140417689"><span class="contact-icon">☎</span><small>CALL US</small><strong>0814 041 7689</strong><span>Tap to call ↗</span></a>
+        <a class="contact-card" href="https://wa.me/2348140417689?text=Hello%20TechNova%21%20I%27m%20interested%20in%20your%20services.%20I%20would%20like%20to%20discuss%20a%20project%20and%20know%20how%20TechNova%20can%20help%20me.%20Please%20get%20back%20to%20me.%20Thank%20you." target="_blank" rel="noopener noreferrer"><span class="contact-icon">◉</span><small>WHATSAPP</small><strong>0814 041 7689</strong><span>Send a WhatsApp message ↗</span></a>
+        <a class="contact-card" href="mailto:eadeolumuyiwa@gmail.com"><span class="contact-icon">✉</span><small>EMAIL</small><strong>Send us an email</strong><span>eadeolumuyiwa@gmail.com</span></a>
       </div>
-
-      <p class="email-note">
-        Replace hello@technova.example with TechNova's official email address before launch.
-      </p>
+      <p class="email-note">We look forward to hearing from you.</p>
     </section>
-
   </main>
-
-  <footer>
-    <a class="brand" href="#home">
-      <span class="brand-symbol">T</span> TechNova<span class="cyan">.</span>
-    </a>
-
-    <span>© <span id="year"></span> TechNova. All rights reserved.</span>
-
-    <button id="footerBack">Back to launch cover ↑</button>
-  </footer>
-
+  <footer><a class="brand" href="#home"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M9 43C17 17 44 8 56 17C43 11 24 22 18 43C15 52 22 55 31 51C17 60 4 55 9 43Z" fill="#D4AF37"/><path d="M13 23H49L44 31H8Z" fill="#4D9DFF"/><path d="M28 28H38L29 51H19Z" fill="#F0C75E"/><path d="M47 39C39 51 25 57 14 53C27 60 47 53 55 39" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/></svg></span> TechNova<span class="cyan">.</span></a><span>© <span id="year"></span> TechNova. All rights reserved.</span><button id="footerBack">Back to launch cover ↑</button></footer>
 </div>
-
 <script>
-
-// ======================================
-// TECHNOVA AUTOMATIC OFFICIAL LAUNCH
-// 1 JANUARY 2027 — NIGERIAN TIME
-// ======================================
-
+// Launch countdown: 1 January 2027, local browser time.
 const launchDate = new Date("2027-01-01T00:00:00+01:00").getTime();
 
-const cover = document.getElementById("cover");
-const website = document.getElementById("website");
-
-const backCover = document.getElementById("backCover");
-const footerBack = document.getElementById("footerBack");
-
-let hasLaunched = false;
-
-function activateOfficialWebsite() {
-
-  hasLaunched = true;
-
-  cover.classList.add("hidden");
-  website.classList.remove("hidden");
-
-  backCover.classList.add("hidden");
-  footerBack.classList.add("hidden");
-
-  window.scrollTo({top:0, behavior:"instant"});
-}
-
 function updateCountdown() {
-
   const remaining = launchDate - Date.now();
-
-  if (remaining <= 0) {
-    activateOfficialWebsite();
-    return;
-  }
-
-  const values = {
+  const values = remaining > 0 ? {
     days: Math.floor(remaining / 86400000),
     hours: Math.floor((remaining % 86400000) / 3600000),
     minutes: Math.floor((remaining % 3600000) / 60000),
     seconds: Math.floor((remaining % 60000) / 1000)
-  };
+  } : { days: 0, hours: 0, minutes: 0, seconds: 0 };
 
-  document.getElementById("days").textContent =
-    String(values.days).padStart(3,"0");
-
-  document.getElementById("hours").textContent =
-    String(values.hours).padStart(2,"0");
-
-  document.getElementById("minutes").textContent =
-    String(values.minutes).padStart(2,"0");
-
-  document.getElementById("seconds").textContent =
-    String(values.seconds).padStart(2,"0");
+  document.getElementById("days").textContent = String(values.days).padStart(3, "0");
+  document.getElementById("hours").textContent = String(values.hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(values.minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(values.seconds).padStart(2, "0");
 }
-
-
-// Preview button: allows visitors to explore before launch.
-
-function openWebsite() {
-
-  cover.classList.add("hidden");
-  website.classList.remove("hidden");
-
-  window.scrollTo({top:0, behavior:"instant"});
-}
-
-
-// Back buttons work only before official launch.
-
-function showCover() {
-
-  if (hasLaunched) return;
-
-  website.classList.add("hidden");
-  cover.classList.remove("hidden");
-
-  window.scrollTo({top:0, behavior:"instant"});
-}
-
-document.getElementById("openBook").addEventListener("click", openWebsite);
-
-backCover.addEventListener("click", showCover);
-footerBack.addEventListener("click", showCover);
-
-
-// Check the launch date immediately and every second.
-
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// Open the actual website only after the preview button is selected.
+const cover = document.getElementById("cover");
+const website = document.getElementById("website");
 
-// ======================================
-// MOBILE NAVIGATION
-// ======================================
+function openWebsite() {
+  cover.classList.add("hidden");
+  website.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+function showCover() {
+  website.classList.add("hidden");
+  cover.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+document.getElementById("openBook").addEventListener("click", openWebsite);
+document.getElementById("backCover").addEventListener("click", showCover);
+document.getElementById("footerBack").addEventListener("click", showCover);
 
+// Mobile navigation.
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
-
 menuToggle.addEventListener("click", () => {
-
   const open = mainNav.classList.toggle("open");
-
   menuToggle.setAttribute("aria-expanded", String(open));
-
 });
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
 
-mainNav.querySelectorAll("a").forEach(link => {
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  link.addEventListener("click", () => {
-
-    mainNav.classList.remove("open");
-
-    menuToggle.setAttribute("aria-expanded","false");
-
-  });
-
-});
-
-
-// ======================================
-// FOOTER YEAR
-// ======================================
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
-// ======================================
-// ADMIN LOGIN
-// ======================================
-
-// Note: This is a basic browser-side password check,
-// not secure authentication for a public production website.
-
-const ADMIN_PASSWORD = "TechNova";
-
+// Demo admin login and portfolio storage. This is browser-only, not secure server authentication.
+const STORAGE_KEY = "technova_book_projects";
+const ADMIN_KEY = "technova_demo_admin";
+const SESSION_KEY = "technova_demo_admin_session";
+const projectGrid = document.getElementById("projectGrid");
+const projectCount = document.getElementById("projectCount");
+const projectForm = document.getElementById("projectForm");
+const formMessage = document.getElementById("formMessage");
+const adminSetupForm = document.getElementById("adminSetupForm");
 const adminLoginForm = document.getElementById("adminLoginForm");
-const adminPasswordInput = document.getElementById("adminPassword");
-const loginMessage = document.getElementById("loginMessage");
-const adminSection = document.getElementById("add-project");
+const adminDashboard = document.getElementById("adminDashboard");
+
+function getProjects() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+
+function renderProjects() {
+  const projects = getProjects();
+  projectCount.textContent = String(projects.length).padStart(2, "0");
+  projectGrid.replaceChildren();
+  if (!projects.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-projects";
+    const symbol = document.createElement("span"); symbol.textContent = "✳";
+    const title = document.createElement("h3"); title.textContent = "Projects will appear here";
+    const text = document.createElement("p"); text.textContent = "Projects published by the TechNova team will appear here.";
+    empty.append(symbol, title, text); projectGrid.append(empty); return;
+  }
+  projects.forEach(project => {
+    const card = document.createElement("article"); card.className = "project-card";
+    if (project.image) {
+      const image = document.createElement("img"); image.src = project.image;
+      image.alt = project.name + " preview"; image.loading = "lazy";
+      image.onerror = () => image.remove(); card.append(image);
+    }
+    const content = document.createElement("div"); content.className = "project-card-content";
+    const title = document.createElement("h3"); title.textContent = project.name;
+    const description = document.createElement("p"); description.textContent = project.description;
+    content.append(title, description);
+    if (project.link) {
+      const link = document.createElement("a"); link.href = project.link;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = "Visit project ↗"; content.append(link);
+    }
+    card.append(content); projectGrid.append(card);
+  });
+}
+
+function refreshAdminView() {
+  const hasAccount = Boolean(localStorage.getItem(ADMIN_KEY));
+  const loggedIn = sessionStorage.getItem(SESSION_KEY) === "yes";
+  adminSetupForm.classList.toggle("hidden", hasAccount);
+  adminLoginForm.classList.toggle("hidden", !hasAccount || loggedIn);
+  adminDashboard.classList.toggle("hidden", !loggedIn);
+}
+
+adminSetupForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const email = document.getElementById("setupEmail").value.trim().toLowerCase();
+  const password = document.getElementById("setupPassword").value;
+  if (password.length < 8) {
+    document.getElementById("setupMessage").textContent = "Use at least 8 characters for the password.";
+    return;
+  }
+  localStorage.setItem(ADMIN_KEY, JSON.stringify({email, password}));
+  sessionStorage.setItem(SESSION_KEY, "yes");
+  adminSetupForm.reset(); refreshAdminView();
+});
 
 adminLoginForm.addEventListener("submit", event => {
-
   event.preventDefault();
-
-  if (adminPasswordInput.value === ADMIN_PASSWORD) {
-
-    adminSection.classList.remove("admin-locked");
-
-    loginMessage.textContent =
-      "Login successful. Admin tools are now visible.";
-
-    adminPasswordInput.value = "";
-
-    adminSection.scrollIntoView({behavior:"smooth"});
-
+  const saved = JSON.parse(localStorage.getItem(ADMIN_KEY) || "null");
+  const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+  if (saved && saved.email === email && saved.password === password) {
+    sessionStorage.setItem(SESSION_KEY, "yes");
+    adminLoginForm.reset(); message.textContent = ""; refreshAdminView();
   } else {
-
-    loginMessage.textContent = "Incorrect password. Try again.";
-
+    message.textContent = "Incorrect email or password.";
   }
-
 });
 
 document.getElementById("adminLogout").addEventListener("click", () => {
-
-  adminSection.classList.add("admin-locked");
-
-  document.getElementById("adminLogin").scrollIntoView({behavior:"smooth"});
-
-  loginMessage.textContent = "You have logged out.";
-
+  sessionStorage.removeItem(SESSION_KEY); refreshAdminView();
 });
-
-
-// ======================================
-// PROJECT STORAGE
-// ======================================
-
-const STORAGE_KEY = "technova_book_projects";
-
-const projectGrid = document.getElementById("projectGrid");
-const projectCount = document.getElementById("projectCount");
-
-const projectForm = document.getElementById("projectForm");
-const formMessage = document.getElementById("formMessage");
-
-
-function getProjects() {
-
-  try {
-
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-    return Array.isArray(data) ? data : [];
-
-  } catch {
-
-    return [];
-
-  }
-
-}
-
-
-function renderProjects() {
-
-  const projects = getProjects();
-
-  projectCount.textContent =
-    String(projects.length).padStart(2,"0");
-
-  projectGrid.replaceChildren();
-
-  if (!projects.length) {
-
-    const empty = document.createElement("div");
-    empty.className = "empty-projects";
-
-    const symbol = document.createElement("span");
-    symbol.textContent = "✳";
-
-    const title = document.createElement("h3");
-    title.textContent = "Projects will appear here";
-
-    const text = document.createElement("p");
-    text.textContent =
-      "Projects added by the TechNova team will be displayed in this section.";
-
-    empty.append(symbol,title,text);
-
-    projectGrid.append(empty);
-
-    return;
-
-  }
-
-
-  projects.forEach(project => {
-
-    const card = document.createElement("article");
-    card.className = "project-card";
-
-    if (project.image) {
-
-      const image = document.createElement("img");
-
-      image.src = project.image;
-      image.alt = project.name + " preview";
-      image.loading = "lazy";
-
-      image.onerror = () => image.remove();
-
-      card.append(image);
-
-    }
-
-    const content = document.createElement("div");
-    content.className = "project-card-content";
-
-    const title = document.createElement("h3");
-    title.textContent = project.name;
-
-    const description = document.createElement("p");
-    description.textContent = project.description;
-
-    content.append(title,description);
-
-    if (project.link) {
-
-      const link = document.createElement("a");
-
-      link.href = project.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Visit project ↗";
-
-      content.append(link);
-
-    }
-
-    card.append(content);
-
-    projectGrid.append(card);
-
-  });
-
-}
-
-
-// Add a project.
 
 projectForm.addEventListener("submit", event => {
-
   event.preventDefault();
-
+  if (sessionStorage.getItem(SESSION_KEY) !== "yes") {
+    formMessage.textContent = "Please log in as the administrator first."; return;
+  }
   const project = {
-
     name: document.getElementById("projectName").value.trim(),
-
     description: document.getElementById("projectDescription").value.trim(),
-
     image: document.getElementById("projectImage").value.trim(),
-
     link: document.getElementById("projectLink").value.trim()
-
   };
-
-
   if (!project.name || !project.description) {
-
-    formMessage.textContent =
-      "Enter a project name and description.";
-
-    return;
-
+    formMessage.textContent = "Enter a project name and description."; return;
   }
-
-
   try {
-
-    const projects = getProjects();
-
-    projects.unshift(project);
-
+    const projects = getProjects(); projects.unshift(project);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-
-    renderProjects();
-
-    projectForm.reset();
-
-    formMessage.textContent =
-      "Project added to this browser's preview.";
-
-  } catch {
-
-    formMessage.textContent =
-      "Could not save the project in this browser.";
-
-  }
-
+    renderProjects(); projectForm.reset();
+    formMessage.textContent = "Project added to this browser's portfolio preview.";
+  } catch { formMessage.textContent = "Could not save the project in this browser."; }
 });
 
-
 renderProjects();
+refreshAdminView();
 
 </script>
-
 </body>
-</html>
+  </html>
